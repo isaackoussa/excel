@@ -13,9 +13,9 @@ export async function extraireTexte(doc: PdfDoc): Promise<TextItem[]> {
     const page = await doc.getPage(p)
     const { items } = await page.getTextContent()
     for (const raw of items) {
-      const it = raw as { str?: string; transform?: number[]; width?: number }
+      const it = raw as { str?: string; transform?: number[]; width?: number; height?: number }
       if (typeof it.str !== 'string' || !it.transform) continue
-      out.push({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width ?? 0, page: p })
+      out.push({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width ?? 0, h: it.height, page: p })
     }
   }
   return out

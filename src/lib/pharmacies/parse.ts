@@ -10,6 +10,8 @@ export interface TextItem {
   y: number
   w: number
   page: number
+  /** Hauteur du texte (taille de police), si connue. */
+  h?: number
 }
 
 export interface Line {

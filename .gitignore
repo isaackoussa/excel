@@ -4,3 +4,6 @@ dist
 .env.local
 *.tsbuildinfo
 .netlify
+
+# Vrais PDF de tour de garde (noms et numéros réels) : gardés en local, jamais publiés
+documents-reels/

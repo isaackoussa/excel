@@ -81,7 +81,21 @@ Pour ajouter une leçon, ajoutez un objet dans le module voulu : `npm test` vér
 
 ## Outil : pharmacies de garde, du PDF à Excel
 
-Page publique `/pharmacies-de-garde` (sans connexion). On dépose le planning des pharmacies de garde en PDF et on télécharge un classeur Excel rangé. Le PDF est lu dans le navigateur avec pdf.js : il n’est envoyé à aucun serveur.
+Page publique `/pharmacies-de-garde` (sans connexion). On dépose un ou plusieurs PDF de tour de garde et on télécharge un classeur Excel rangé. Les PDF sont lus dans le navigateur avec pdf.js : ils ne sont envoyés à aucun serveur.
+
+### Tours de garde de l’UNPPCI (Côte d’Ivoire)
+
+Reconnus automatiquement (« TOUR DE GARDE … SEMAINE DU … PHCIE … »), pour Abidjan comme pour les villes de l’intérieur. On peut déposer les deux PDF du mois ensemble.
+
+**Ce qui est lu** : semaines, communes (« SECTION DE … »), zones ou quartiers (intertitres), secteurs de Yopougon, nom de la pharmacie (« PHCIE » devient « PHARMACIE »), titulaire, jusqu’à 4 téléphones, adresse et repères, horaires de permanence particuliers, et les « SOUS SECTION » de l’intérieur avec leurs propres périodes.
+
+**Corrections automatiques**, toutes listées dans la synthèse : numéros abrégés complétés (« 27 24 49 12 63 / 12 60 » → 27 24 49 12 60), numéros coupés ou écrits avec des tirets recollés, numéro à 12 chiffres corrigé, case vide d’un secteur signalée.
+
+**Le classeur** reprend la présentation du classeur de référence : onglet *Synthèse* (gardes par commune et par semaine, calculées par `NB.SI.ENS`, et notes), *Toutes les gardes* (tableau Excel filtrable), un onglet par semaine (*S1* à *S4*), et si besoin *Hors tour* et *À vérifier*.
+
+**Vérification sur les vrais documents** : placez les PDF du mois et le classeur de référence dans `documents-reels/` (dossier ignoré par git, car ces documents contiennent de vrais noms et numéros), lancez `npm test`, puis `python3 scripts/comparer_reference.py documents-reels/Tour_de_garde_pharmacies_Decembre_2026.xlsx documents-reels/produit_abidjan.xlsx`. Sur décembre 2026, les 479 gardes d’Abidjan sont identiques au classeur de référence, à 3 cellules près, où le convertisseur nettoie une coquille du PDF (« MME.LATTE » → « MME. LATTE », etc.). Les 336 gardes de l’intérieur sont toutes lues.
+
+### Autres documents (présentation française classique)
 
 **Ce qui est reconnu** : dates (« Samedi 5 décembre 2026 », « 05/12/2026 »), secteurs ou zones, nom de la pharmacie, adresse, code postal, ville, téléphone (normalisé en `01 23 45 67 89`) et horaires (`19h00 - 9h00`, `de 20h à 8h`, `24h/24`). Les PDF en tableau (avec ou sans ligne d’en-tête) et en texte libre sont gérés.
 
@@ -101,4 +115,4 @@ Exemple : [`public/exemples/pharmacies-de-garde-exemple.pdf`](public/exemples/ph
 
 **Limites** : un PDF scanné (image) doit d’abord passer par un OCR. Chaque département a sa mise en page : si un vrai PDF est mal lu, ajoutez-le comme cas de test dans `src/lib/pharmacies/parse.test.ts` et ajustez `parse.ts`.
 
-Code : `src/lib/pharmacies/` (`pdf.ts` lecture, `parse.ts` analyse, `excel.ts` classeur) et `src/pages/PharmaciesPage.tsx`.
+Code : `src/lib/pharmacies/` (`pdf.ts` lecture, `unppci.ts` et `excelCI.ts` pour le format UNPPCI, `parse.ts` et `excel.ts` pour les autres documents) et `src/pages/PharmaciesPage.tsx`.
