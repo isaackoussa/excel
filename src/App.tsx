@@ -6,6 +6,7 @@ import { ForgotPasswordPage, LoginPage, ResetPasswordPage, SignupPage } from './
 import { Dashboard } from './pages/Dashboard'
 import { Landing } from './pages/Landing'
 import { LessonPage } from './pages/LessonPage'
+import { PharmaciesPage } from './pages/PharmaciesPage'
 import { ProfilePage, ResourcesPage, SandboxPage } from './pages/OtherPages'
 
 function Loading() {
@@ -62,6 +63,7 @@ export function App() {
       <Route path="/inscription" element={<SignupPage />} />
       <Route path="/mot-de-passe-oublie" element={<ForgotPasswordPage />} />
       <Route path="/reinitialiser" element={<ResetPasswordPage />} />
+      <Route path="/pharmacies-de-garde" element={<PharmaciesPage />} />
       <Route element={<RequireAuth />}>
         <Route path="/app/lecon/:id" element={<LessonPage />} />
         <Route element={<AppShell />}>

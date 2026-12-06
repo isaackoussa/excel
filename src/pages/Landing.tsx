@@ -114,6 +114,9 @@ export function Landing() {
       <footer className="landing-footer">
         <Logo />
         <p className="muted">Excel et VBA appliqués à la finance et à l’assurance. Les données des exercices sont fictives.</p>
+        <p>
+          <Link to="/pharmacies-de-garde">Outil : convertir un PDF de pharmacies de garde en Excel</Link>
+        </p>
       </footer>
     </div>
   )

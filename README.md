@@ -78,3 +78,27 @@ supabase/schema.sql
 ```
 
 Pour ajouter une leçon, ajoutez un objet dans le module voulu : `npm test` vérifie automatiquement que chaque solution est juste et que chaque exercice est cohérent.
+
+## Outil : pharmacies de garde, du PDF à Excel
+
+Page publique `/pharmacies-de-garde` (sans connexion). On dépose le planning des pharmacies de garde en PDF et on télécharge un classeur Excel rangé. Le PDF est lu dans le navigateur avec pdf.js : il n’est envoyé à aucun serveur.
+
+**Ce qui est reconnu** : dates (« Samedi 5 décembre 2026 », « 05/12/2026 »), secteurs ou zones, nom de la pharmacie, adresse, code postal, ville, téléphone (normalisé en `01 23 45 67 89`) et horaires (`19h00 - 9h00`, `de 20h à 8h`, `24h/24`). Les PDF en tableau (avec ou sans ligne d’en-tête) et en texte libre sont gérés.
+
+**Ce qui est calculé** : jour de la semaine, type de garde (jour, nuit, 24h/24), type de jour (semaine, samedi, dimanche, jour férié, avec le nom du férié, Pâques compris).
+
+**Le classeur Excel** :
+
+| Onglet | Contenu |
+|---|---|
+| Gardes | une ligne par garde, triée par date, filtres, couleurs pour les nuits, dimanches et fériés |
+| Calendrier | une ligne par date et type de garde, une colonne par secteur |
+| Pharmacies | annuaire sans doublon, avec le nombre de gardes calculé par `NB.SI.ENS` |
+| À vérifier | lignes du PDF non reconnues et gardes incomplètes |
+| Infos | source, date de conversion, totaux, légende des couleurs |
+
+Exemple : [`public/exemples/pharmacies-de-garde-exemple.pdf`](public/exemples/pharmacies-de-garde-exemple.pdf) (données fictives, régénéré par `scripts/generer_pdf_exemple.py`) et le résultat [`public/exemples/pharmacies-de-garde-exemple.xlsx`](public/exemples/pharmacies-de-garde-exemple.xlsx).
+
+**Limites** : un PDF scanné (image) doit d’abord passer par un OCR. Chaque département a sa mise en page : si un vrai PDF est mal lu, ajoutez-le comme cas de test dans `src/lib/pharmacies/parse.test.ts` et ajustez `parse.ts`.
+
+Code : `src/lib/pharmacies/` (`pdf.ts` lecture, `parse.ts` analyse, `excel.ts` classeur) et `src/pages/PharmaciesPage.tsx`.

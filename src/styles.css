@@ -1437,3 +1437,106 @@ kbd {
     flex-direction: column;
   }
 }
+
+/* ---------- Convertisseur pharmacies de garde ---------- */
+.pharma-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1rem;
+  margin: 1.5rem 0 0.75rem;
+  border: 2px dashed var(--line);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+.pharma-drop:hover,
+.pharma-drop.over {
+  border-color: var(--green);
+  background: var(--green-light);
+}
+.pharma-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.pharma-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.pharma-stats .card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1rem;
+}
+.pharma-stats strong {
+  font-size: 1.6rem;
+  color: var(--green);
+}
+.pharma-filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.pharma-filters select,
+.pharma-filters .search {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+  margin: 0;
+}
+.pharma-filters .search {
+  flex: 1;
+  min-width: 200px;
+}
+.pharma-table-wrap {
+  padding: 0;
+  overflow-x: auto;
+}
+.pharma-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.pharma-table th {
+  position: sticky;
+  top: 0;
+  background: var(--green);
+  color: #fff;
+  text-align: left;
+  padding: 0.6rem 0.7rem;
+  white-space: nowrap;
+}
+.pharma-table td {
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.pharma-table .nowrap {
+  white-space: nowrap;
+}
+.pharma-table tr.t-nuit td {
+  background: #dce6f7;
+}
+.pharma-table tr.t-dimanche td {
+  background: #fff2cc;
+}
+.pharma-table tr.t-ferie td {
+  background: #f8cbad;
+}
+.pharma-ignored {
+  margin-top: 1.5rem;
+}
+.pharma-ignored summary {
+  cursor: pointer;
+  font-weight: 600;
+}
